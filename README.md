@@ -2,6 +2,18 @@
 
 A RESTful backend API for a Finance Dashboard system that supports financial record management, user roles, access control, and summary analytics. Built as part of a backend engineering assessment.
 
+## 🚀 Live Deployment
+
+**Status:** ✅ Live on Railway  
+**Platform:** Railway.app  
+**Database:** MySQL on Railway  
+**Seeded:** ✅ Yes (3 users + 15 sample records)
+
+### Access Deployed API
+- **API Docs (Swagger):** [Open Swagger UI](#) ← Ask for your Railway URL
+- **Base URL:** `https://your-railway-url.up.railway.app`
+- **Health Check:** `GET /health`
+
 ## Tech Stack
 
 - **Runtime:** Node.js
@@ -31,79 +43,65 @@ seed.js               # Script to populate sample data
 
 ## Setup Instructions
 
-### Prerequisites
+### For Local Development
+
+**Prerequisites:**
 - Node.js v20+
 - MySQL installed and running
 
-### Steps
+**Steps:**
 
-**1. Clone the repository**
 ```bash
-git clone <your-repo-url>
-cd finance-dashboard-api
-```
+# 1. Clone the repository
+git clone https://github.com/TanmayB5/Finance-Dashboard-Api.git
+cd Finance-Dashboard-Api
 
-**2. Install dependencies**
-```bash
+# 2. Install dependencies
 npm install
-```
 
-**3. Create .env file**
-```bash
+# 3. Create .env file
 cp .env.example .env
-```
 
-Update .env with your values:
-```bash
-PORT=3000
-DATABASE_URL="mysql://root:yourpassword@localhost:3306/finance_dashboard"
-JWT_SECRET="your_secure_secret_key"
-JWT_EXPIRES_IN="7d"
-```
+# 4. Update .env with local database
+# Database URL format: mysql://user:password@localhost:3306/finance_dashboard
 
-**4. Create the database**
+# 5. Run migrations
+npx prisma migrate dev
 
-Open MySQL and run:
-```sql
-CREATE DATABASE finance_dashboard;
-```
+# 6. Seed sample data
+npm run seed
 
-**5. Run database migrations**
-```bash
-npx prisma migrate dev --name init
-```
-
-**6. Generate Prisma client**
-```bash
-npx prisma generate
-```
-
-**7. Seed sample data**
-```bash
-node seed.js
-```
-
-**8. Start the server**
-```bash
+# 7. Start development server
 npm run dev
+
+# 8. Open Swagger docs at http://localhost:3000/api-docs
 ```
 
-**9. Open API docs**
-```
-http://localhost:3000/api-docs
-```
+### For Production (Railway)
+
+Already deployed! Just use the live URL.
+
+**Environment Variables Set:**
+- ✅ `DATABASE_URL` - Connected to Railway MySQL
+- ✅ `JWT_SECRET` - Secure production secret
+- ✅ `PORT` - Auto-configured by Railway (3000)
 
 ---
 
-## Sample Login Credentials
+## 🧪 Test Credentials
 
-After running the seed script use these to test:
+**Available in both local and deployed versions:**
 
-| Role | Email | Password |
-|---|---|---|
-| Admin | admin@test.com | password123 |
-| Analyst | analyst@test.com | password123 |
-| Viewer | viewer@test.com | password123 |
+| Role | Email | Password | Permissions |
+|---|---|---|---|
+| Admin | admin@test.com | password123 | Everything (create/edit/delete records, manage users) |
+| Analyst | analyst@test.com | password123 | View records & dashboard summary |
+| Viewer | viewer@test.com | password123 | View records only |
+
+### Quick Test
+1. Login at `/api/docs` → POST /auth/login
+2. Use the returned token in the "Authorize" button
+3. Test any endpoint
 
 ---
 
@@ -160,6 +158,22 @@ Example combined filter:
 ```
 GET /api/records?type=EXPENSE&category=Food&from=2026-01-01&to=2026-04-01&page=1&limit=10
 ```
+
+---
+
+## Testing
+
+**Run all tests:**
+```bash
+npm test
+```
+
+**Test coverage:** 9 tests across auth and records endpoints
+- Register user (success & duplicate email)
+- Login (success & wrong password)
+- Get records with/without token
+- Create records (allowed & forbidden roles)
+- Dashboard summary (ANALYST access)
 
 ---
 
